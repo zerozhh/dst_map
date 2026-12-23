@@ -1,0 +1,56 @@
+{
+    "name": "jikun-map-query",
+    "productName": "饥困荒野地图查询",
+    "version": "1.0.0",
+    "description": "饥困荒野世界地图采集端与可缩放地图网站（TypeScript 全栈）",
+    "license": "MIT",
+    "author": "BaoZe",
+    "homepage": "https://github.com/BaoZe/dst_map#readme",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/BaoZe/dst_map.git"
+    },
+    "bugs": {
+        "url": "https://github.com/BaoZe/dst_map/issues"
+    },
+    "keywords": [
+        "jikun",
+        "dst",
+        "dont-starve",
+        "map",
+        "openseadragon",
+        "typescript",
+        "game-tool",
+        "ldplayer"
+    ],
+    "private": true,
+    "type": "module",
+    "engines": {
+        "node": ">=22.18.0"
+    },
+    "scripts": {
+        "start": "node --disable-warning=ExperimentalWarning src/server.ts",
+        "dev": "node --watch --disable-warning=ExperimentalWarning src/server.ts",
+        "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.web.json --noEmit",
+        "test": "node --disable-warning=ExperimentalWarning src/test.ts",
+        "build:web": "tsc -p tsconfig.web.json",
+        "inject": "node --disable-warning=ExperimentalWarning collector/inject_lua.ts",
+        "convert": "node --disable-warning=ExperimentalWarning collector/convert_capture.ts",
+        "generate:fixtures": "node --disable-warning=ExperimentalWarning scripts/generate_fixtures.ts",
+        "capture:live": "node --disable-warning=ExperimentalWarning collector/live_capture.ts",
+        "desktop:light": "node scripts/build_light_native.mjs",
+        "desktop:single": "node scripts/build_single_exe.mjs"
+    },
+    "dependencies": {
+        "sharp": "^0.35.6"
+    },
+    "optionalDependencies": {
+        "frida": "17.32.1"
+    },
+    "devDependencies": {
+        "@types/node": "^22.15.0",
+        "esbuild": "~0.28.0",
+        "tsx": "^4.20.6",
+        "typescript": "^5.9.3"
+    }
+}

@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-label="饥困荒野地图查询">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1b15"/>
+      <stop offset=".55" stop-color="#153a2d"/>
+      <stop offset="1" stop-color="#0d2119"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".78" cy=".42" r=".55">
+      <stop offset="0" stop-color="#3f7a5e" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#0b1b15" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbe8b4"/>
+      <stop offset="1" stop-color="#c9973f"/>
+    </linearGradient>
+    <linearGradient id="island" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2f6b4f"/>
+      <stop offset="1" stop-color="#1c4634"/>
+    </linearGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#e8bd6b" opacity=".16"/>
+    </pattern>
+    <filter id="blur"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+
+  <rect width="1280" height="400" fill="url(#bg)"/>
+  <rect width="1280" height="400" fill="url(#glow)"/>
+  <rect width="1280" height="400" fill="url(#dots)"/>
+
+  <!-- topographic contour lines -->
+  <g fill="none" stroke="#e8bd6b" stroke-opacity=".13" stroke-width="1.4">
+    <path d="M-40 330 C 180 250, 300 380, 520 318 S 860 210, 1100 300 S 1320 330, 1340 300"/>
+    <path d="M-40 372 C 200 300, 320 420, 560 356 S 900 260, 1120 344 S 1330 372, 1340 350"/>
+    <path d="M-40 60 C 160 10, 300 90, 470 40 S 760 -6, 980 54 S 1260 90, 1340 50"/>
+    <path d="M300 400 C 420 310, 610 360, 760 300"/>
+  </g>
+
+  <!-- compass star -->
+  <g transform="translate(92 108)">
+    <circle r="44" fill="none" stroke="#e8bd6b" stroke-opacity=".55" stroke-width="1.2"/>
+    <circle r="53" fill="none" stroke="#e8bd6b" stroke-opacity=".35" stroke-width=".8" stroke-dasharray="1 5"/>
+    <g stroke="#e8bd6b" stroke-opacity=".7" stroke-width="1.3" stroke-linecap="round">
+      <path d="M0-58v8M0 50v8M-58 0h8M50 0h8"/>
+    </g>
+    <path d="M0-34 9-9 34 0 9 9 0 34-9 9-34 0-9-9Z" fill="url(#gold)"/>
+    <path d="M0-34 9-9 0 0Z" fill="#fff4d6"/>
+    <path d="M0 34 9 9 0 0Z" fill="#b07c27"/>
+    <path d="M-34 0-9-9 0 0Z" fill="#b07c27"/>
+    <path d="M34 0 9 9 0 0Z" fill="#f8e6b6"/>
+    <circle r="5.5" fill="#10241d" stroke="#f3d38b" stroke-width="1.6"/>
+  </g>
+
+  <!-- title block -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC',sans-serif">
+    <text x="176" y="124" font-size="62" font-weight="700" fill="#f7eed8" letter-spacing="2">饥困荒野地图查询</text>
+    <text x="180" y="160" font-size="15" font-weight="600" fill="#d9b56a" letter-spacing="6">JIKUN · WILDERNESS MAP QUERY</text>
+    <text x="180" y="222" font-size="21" fill="#cfe0d7">把《饥困荒野》的沙盒世界，从你的游戏账号</text>
+    <text x="180" y="254" font-size="21" fill="#cfe0d7">搬到一张可缩放、可筛选、可查询的地图上。</text>
+  </g>
+
+  <!-- feature chips -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="600">
+    <g transform="translate(180 302)">
+      <rect width="128" height="34" rx="17" fill="#2f6b4f" stroke="#e8bd6b" stroke-opacity=".45"/>
+      <text x="64" y="23" text-anchor="middle" fill="#f3e4bd">一键实机查询</text>
+    </g>
+    <g transform="translate(320 302)">
+      <rect width="112" height="34" rx="17" fill="#233f5a" stroke="#7fb4d8" stroke-opacity=".35"/>
+      <text x="56" y="23" text-anchor="middle" fill="#d9e9f5">地下洞穴</text>
+    </g>
+    <g transform="translate(444 302)">
+      <rect width="104" height="34" rx="17" fill="#5a3b2c" stroke="#e8a06b" stroke-opacity=".4"/>
+      <text x="52" y="23" text-anchor="middle" fill="#f6dcc8">全部生物</text>
+    </g>
+    <g transform="translate(560 302)">
+      <rect width="104" height="34" rx="17" fill="#4a3457" stroke="#c29bd8" stroke-opacity=".4"/>
+      <text x="52" y="23" text-anchor="middle" fill="#e9dbf4">精英变异</text>
+    </g>
+    <g transform="translate(676 302)">
+      <rect width="104" height="34" rx="17" fill="#3d3d2c" stroke="#d8c06b" stroke-opacity=".4"/>
+      <text x="52" y="23" text-anchor="middle" fill="#f3ecc8">快照回滚</text>
+    </g>
+  </g>
+
+  <!-- island illustration -->
+  <g transform="translate(890 30)">
+    <ellipse cx="190" cy="196" rx="180" ry="150" fill="#2a6a52" opacity=".35" filter="url(#blur)"/>
+    <g stroke="#6fb7a0" stroke-opacity=".35" fill="none" stroke-width="2">
+      <ellipse cx="190" cy="200" rx="178" ry="150"/>
+      <ellipse cx="190" cy="200" rx="162" ry="135" stroke-dasharray="2 7"/>
+    </g>
+    <path d="M60 160 Q 80 100 140 94 Q 170 60 230 76 Q 290 62 322 118 Q 356 152 332 206 Q 340 268 286 300 Q 232 342 176 318 Q 118 330 88 282 Q 40 248 56 196 Z" fill="url(#island)" stroke="#d8b46e" stroke-width="2.5" stroke-opacity=".75"/>
+    <path d="M102 176 Q 130 128 186 126 Q 238 122 264 164 Q 286 204 256 250 Q 226 286 176 280 Q 124 274 104 232 Q 90 204 102 176 Z" fill="#3c7d5c" opacity=".85"/>
+    <path d="M128 200 Q 154 166 194 172 Q 224 178 226 210 Q 224 240 190 250 Q 154 248 136 224 Z" fill="#8fae6a" opacity=".75"/>
+    <path d="M140 150 Q 190 132 250 152" stroke="#5aa6c9" stroke-width="4" fill="none" opacity=".7" stroke-linecap="round"/>
+    <path d="M120 262 Q 180 292 258 268" stroke="#5aa6c9" stroke-width="4" fill="none" opacity=".7" stroke-linecap="round"/>
+
+    <!-- markers -->
+    <g font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-weight="700">
+      <g transform="translate(214 150)">
+        <circle r="15" fill="#c45f49" stroke="#fff1d8" stroke-width="2"/>
+        <text y="5" text-anchor="middle" font-size="14" fill="#fff">王</text>
+        <rect x="20" y="-12" width="58" height="24" rx="12" fill="#0d2119" opacity=".82"/>
+        <text x="49" y="5" text-anchor="middle" font-size="12" fill="#f3e4bd">世界BOSS</text>
+      </g>
+      <g transform="translate(160 214)">
+        <circle r="13" fill="#2e8ca3" stroke="#e9f7fb" stroke-width="2"/>
+        <text y="5" text-anchor="middle" font-size="12" fill="#fff">泉</text>
+        <rect x="-78" y="-11" width="58" height="22" rx="11" fill="#0d2119" opacity=".82"/>
+        <text x="-49" y="5" text-anchor="middle" font-size="11" fill="#d5ecf1">沙漠绿洲</text>
+      </g>
+      <g transform="translate(250 244)">
+        <circle r="13" fill="#bf964b" stroke="#fff1d8" stroke-width="2"/>
+        <text y="5" text-anchor="middle" font-size="12" fill="#2a1a00">门</text>
+        <rect x="18" y="-11" width="40" height="22" rx="11" fill="#0d2119" opacity=".82"/>
+        <text x="38" y="5" text-anchor="middle" font-size="11" fill="#f3e4bd">出生门</text>
+      </g>
+      <g transform="translate(102 248)">
+        <circle r="13" fill="#7c9a5a" stroke="#f1f8e6" stroke-width="2"/>
+        <text y="5" text-anchor="middle" font-size="12" fill="#fff">盐</text>
+      </g>
+      <g transform="translate(304 188)">
+        <circle r="13" fill="#875e90" stroke="#f4e8f8" stroke-width="2"/>
+        <text y="5" text-anchor="middle" font-size="12" fill="#fff">毗</text>
+      </g>
+      <g transform="translate(292 300)">
+        <circle r="13" fill="#cf6f8f" stroke="#fbeaf0" stroke-width="2"/>
+        <text y="5" text-anchor="middle" font-size="12" fill="#fff">蟾</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- bottom rule -->
+  <rect x="64" y="364" width="1152" height="1" fill="#e8bd6b" opacity=".25"/>
+</svg>

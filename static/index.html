@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>饥困荒野地图查询</title>
+  <meta name="description" content="饥困荒野地图查询 — 为《饥困荒野》的每一张世界地图，留一幅清晰、可读、可带走的图。">
+  <meta name="theme-color" content="#f1ede2">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/redesign.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到地图内容</a>
+
+  <!-- 图标（全部本地内联 SVG） -->
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5V4"/><path d="m7.5 8.5 4.5-4.5 4.5 4.5"/><path d="M4 15.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2.5"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11.5"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M4 15.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2.5"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m15.8 15.8 4.4 4.4"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v5h5"/><path d="M20 19v-5h-5"/><path d="M5.4 14.5a7.4 7.4 0 0 0 12.4 2.6"/><path d="M18.6 9.5A7.4 7.4 0 0 0 6.2 6.9"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 4.8-9 4.8-9-4.8L12 3Z"/><path d="m3 11.8 9 4.8 9-4.8"/><path d="m3 16.2 9 4.8 9-4.8"/></symbol>
+      <symbol id="i-panel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.6"/><path d="M14.5 4.8v14.4"/><path d="M6.8 8.6h4.2M6.8 11.6h2.8"/></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.2 19.8 9.5 9.6 19.7H4.3v-5.3L14.5 4.2Z"/><path d="m12.4 6.3 5.3 5.3"/><path d="m4.3 19.7 4.2-4.2"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9.2 7V4.2h5.6V7"/><path d="m6.3 7 .9 12.4a1.6 1.6 0 0 0 1.6 1.5h6.4a1.6 1.6 0 0 0 1.6-1.5L18 7"/><path d="M10 11v6M14 11v6"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5.5 12h13"/></symbol>
+      <symbol id="i-fit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9V4.5H9M19.5 9V4.5H15M4.5 15v4.5H9M19.5 15v4.5H15"/><rect x="9" y="9" width="6" height="6" rx="1"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5H4.5V9M15 4.5h4.5V9M9 19.5H4.5V15M15 19.5h4.5V15"/></symbol>
+      <symbol id="i-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9H9V4.5M19.5 9H15V4.5M4.5 15H9v4.5M19.5 15H15v4.5"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.8" rx="2.2"/><path d="M8.2 10.5V7.6a3.8 3.8 0 0 1 7.6 0v2.9"/><circle cx="12" cy="15.2" r="1.25" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 9.2 5.5 5.5 5.5-5.5"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.4"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15"/><path d="m13.5 6 6 6-6 6"/></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></symbol>
+      <symbol id="i-locate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5.8"/><path d="M12 2.5v3.2M12 18.3v3.2M2.5 12h3.2M18.3 12h3.2"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.8 2.9 19.4h18.2L12 3.8Z"/><path d="M12 9.8v4.6"/><circle cx="12" cy="16.9" r=".95" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8"/><path d="M12 11v5"/><circle cx="12" cy="7.9" r=".95" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6.2 6-2.2 6 2.2 6-2.2v13.8l-6 2.2-6-2.2-6 2.2V6.2Z"/><path d="M9 4v13.8M15 6.2V20"/></symbol>
+      <symbol id="i-braces" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.2c-1.9 0-2.9 1-2.9 2.9v2c0 1.3-.8 2.2-2 2.9 1.2.7 2 1.6 2 2.9v2c0 1.9 1 2.9 2.9 2.9"/><path d="M15 4.2c1.9 0 2.9 1 2.9 2.9v2c0 1.3.8 2.2 2 2.9-1.2.7-2 1.6-2 2.9v2c0 1.9-1 2.9-2.9 2.9"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="atlas" id="app">
+    <!-- ══ 顶栏：品牌 · 当前图幅 · 操作 ═══════════════════════════════ -->
+    <header class="appbar">
+      <div class="brand" aria-label="饥困荒野地图查询">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" focusable="false">
+            <circle cx="20" cy="20" r="18.2" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/>
+            <circle cx="20" cy="20" r="14.6" fill="none" stroke="currentColor" stroke-width=".7" stroke-dasharray="1 3.4" opacity=".55"/>
+            <path d="M20 7.5 23.3 16.7 32.5 20 23.3 23.3 20 32.5 16.7 23.3 7.5 20 16.7 16.7Z" fill="currentColor"/>
+            <circle cx="20" cy="20" r="2.6" fill="var(--paper, #fbf8f0)"/>
+            <circle cx="20" cy="20" r="1.1" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand__type">
+          <span class="brand__name">饥困荒野地图查询</span>
+          <span class="brand__en">JIKUN MAP QUERY</span>
+        </span>
+      </div>
+
+      <button class="map-switch" id="map-switcher" type="button" aria-haspopup="dialog" aria-controls="library" aria-expanded="false" title="打开图幅库">
+        <span class="map-switch__glyph" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-map"></use></svg></span>
+        <span class="map-switch__text">
+          <span class="map-switch__name" id="map-title">图幅库</span>
+          <span class="map-switch__meta" id="map-meta"></span>
+        </span>
+        <svg class="icon map-switch__chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chevron"></use></svg>
+      </button>
+
+      <div class="appbar__actions">
+        <button class="icon-btn appbar__icon" id="connection-btn" type="button" title="连接设置与体检（ADB / 设备 / 游戏 / ROOT）" aria-label="连接设置与体检" aria-haspopup="dialog" aria-controls="connection-dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"></use></svg></button>
+        <button class="btn-live" id="live-btn" type="button" title="读取模拟器中正在游玩的沙盒世界（需已进入世界并开启 ROOT，约 1–2 分钟）" aria-label="查询当前地图">
+          <span class="btn-live__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-refresh"></use></svg></span>
+          <span class="btn-live__text">
+            <strong id="live-btn-label">查询当前地图</strong>
+            <small id="live-btn-sub">读取当前世界</small>
+          </span>
+        </button>
+
+        <div class="mode-tabs" role="tablist" aria-label="地图视图">
+          <button class="mode-tab is-active" id="tab-annotated" type="button" role="tab" data-mode="annotated" aria-selected="true" aria-controls="viewer-wrap" tabindex="0" title="已标注的成品图"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pen"></use></svg><span>标注图</span></button>
+          <button class="mode-tab" id="tab-clean" type="button" role="tab" data-mode="clean" aria-selected="false" aria-controls="viewer-wrap" tabindex="-1" title="可筛选、可点击的实体图层"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-layers"></use></svg><span>动态图层</span><span class="mode-tab__live" aria-hidden="true"></span></button>
+        </div>
+
+        <button class="icon-btn appbar__icon" id="inspector-toggle" type="button" title="显示或隐藏图例与图层" aria-label="显示或隐藏图例与图层" aria-controls="inspector" aria-expanded="true" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-panel"></use></svg></button>
+
+        <details class="export" id="export-menu">
+          <summary class="btn export__btn" title="导出当前图幅"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"></use></svg><span>导出</span><svg class="icon export__chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
+          <div class="export__panel" role="menu" aria-label="导出选项">
+            <a class="export__item" id="dl-annotated" href="#" download role="menuitem"><span class="export__glyph" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-pen"></use></svg></span><span class="export__copy"><strong>标注图</strong><small>BOSS 与地标已标注</small></span><span class="export__fmt">PNG</span></a>
+            <a class="export__item" id="dl-clean" href="#" download role="menuitem"><span class="export__glyph" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-map"></use></svg></span><span class="export__copy"><strong>净地形</strong><small>不含任何标注</small></span><span class="export__fmt">PNG</span></a>
+            <button class="export__item" id="dl-layer" type="button" role="menuitem"><span class="export__glyph" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-braces"></use></svg></span><span class="export__copy"><strong id="dl-layer-label">实体图层</strong><small>全部实体与像素坐标</small></span><span class="export__fmt">JSON</span></button>
+          </div>
+        </details>
+
+        <button class="icon-btn icon-btn--danger appbar__icon" id="delete-btn" type="button" title="删除此图幅" aria-label="删除此图幅"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+      </div>
+    </header>
+
+    <!-- ══ 主画布 ═══════════════════════════════════════════════════════ -->
+    <main class="canvas-main" id="main">
+      <div class="canvas-view" id="view" hidden>
+        <section class="stage" id="stage-card" aria-label="图幅查看器" tabindex="-1">
+          <div class="viewer-wrap" id="viewer-wrap">
+            <div class="viewer" id="viewer" role="application" aria-label="地图查看器：滚轮缩放、拖拽平移、双击放大"></div>
+
+            <div class="viewer-tools" role="group" aria-label="视图控制">
+              <button class="tool-btn" id="zoom-in" type="button" title="放大（+）" aria-label="放大地图"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+              <button class="tool-btn" id="zoom-out" type="button" title="缩小（−）" aria-label="缩小地图"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-minus"></use></svg></button>
+              <span class="tool-sep" aria-hidden="true"></span>
+              <button class="tool-btn" id="zoom-reset" type="button" title="回到全图（0）" aria-label="回到全图"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fit"></use></svg></button>
+              <button class="tool-btn" id="fullscreen-btn" type="button" title="全屏查看" aria-label="全屏查看" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-expand"></use></svg></button>
+            </div>
+
+            <div class="map-tooltip" id="map-tooltip" role="tooltip" hidden></div>
+
+            <div class="stage-overlay stage-loader" id="stage-loader" hidden>
+              <span class="loader-ring" aria-hidden="true"></span>
+              <p class="loader-text" id="stage-loader-text" role="status">正在展开图幅…</p>
+              <p class="loader-sub" id="stage-loader-sub"></p>
+            </div>
+
+            <div class="stage-overlay stage-error" id="stage-error" hidden>
+              <span class="stage-error__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-warn"></use></svg></span>
+              <h3 class="stage-error__title">图幅载入失败</h3>
+              <p class="stage-error__desc" id="stage-error-desc">无法取得图幅图像。</p>
+              <div class="stage-error__actions">
+                <button class="btn btn--amber" id="stage-error-retry" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-refresh"></use></svg><span>重新载入</span></button>
+                <button class="btn btn--ghost-dark" id="stage-error-back" type="button">选择其他图幅</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 右侧：概览 / 图层（可折叠） -->
+        <aside class="sheet" id="inspector" aria-label="图幅概览与图层">
+          <button class="icon-btn sheet__close" id="inspector-close" type="button" title="收起侧栏" aria-label="收起侧栏"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"></use></svg></button>
+
+          <div class="sheet__pane" id="pane-overview">
+            <header class="sheet-head"><h2 class="sheet-title">概览</h2></header>
+            <div class="stat-row">
+              <div class="stat-card"><span class="stat-card__num" id="ov-entities">—</span><span class="stat-card__label">登记实体</span></div>
+              <div class="stat-card stat-card--boss"><span class="stat-card__num" id="ov-boss">—</span><span class="stat-card__label">世界 BOSS</span></div>
+              <div class="stat-card"><span class="stat-card__num" id="ov-portal">—</span><span class="stat-card__label">初始传送门</span></div>
+              <div class="stat-card"><span class="stat-card__num" id="ov-always">—</span><span class="stat-card__label">常显实体</span></div>
+            </div>
+
+            <section class="panel-section" aria-labelledby="ov-targets-title">
+              <div class="section-head"><h3 id="ov-targets-title">世界 BOSS</h3></div>
+              <ul class="target-list" id="ov-targets"></ul>
+              <p class="ov-empty" id="ov-targets-empty" hidden>本图幅没有登记 BOSS 目标。</p>
+            </section>
+
+            <section class="panel-section" aria-labelledby="ov-groups-title">
+              <div class="section-head"><h3 id="ov-groups-title">实体分布</h3></div>
+              <ul class="legend-list" id="ov-groups"></ul>
+            </section>
+
+            <button class="btn btn--ink btn--block ov-cta" id="ov-to-layers" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-layers"></use></svg><span>在图层中筛选</span><svg class="icon icon--end" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+
+            <details class="meta-details">
+              <summary>图幅参数与固定标记</summary>
+              <div class="meta-details__body">
+                <dl class="param-grid">
+                  <div class="param"><dt>地形图幅</dt><dd><span id="ov-terrain">—</span><small>格</small></dd></div>
+                  <div class="param"><dt>成像尺寸</dt><dd><span id="ov-image">—</span><small>px</small></dd></div>
+                  <div class="param"><dt>每格像素</dt><dd><span id="ov-scale">—</span><small>px / 格</small></dd></div>
+                  <div class="param"><dt>世界范围</dt><dd><span id="ov-extent">—</span><small>单位</small></dd></div>
+                </dl>
+                <p class="ov-note" id="ov-scale-note">—</p>
+                <div class="always-chips" id="ov-always-list"></div>
+              </div>
+            </details>
+          </div>
+
+          <div class="sheet__pane" id="pane-layers" hidden>
+            <header class="sheet-head"><h2 class="sheet-title" id="pane-layers-title">图层</h2><button class="creature-open" id="creature-btn" type="button" title="查询当前地图上的所有生物" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"></use></svg><span>全部生物</span></button></header>
+
+            <div class="focus-panel" id="focus-panel" hidden></div>
+
+            <div class="layer-skeleton" id="layer-loading" hidden aria-hidden="true">
+              <div class="sk-shimmer layer-skeleton__big"></div>
+              <div class="sk-shimmer layer-skeleton__line"></div>
+              <div class="sk-shimmer layer-skeleton__block"></div>
+              <div class="sk-shimmer layer-skeleton__block"></div>
+            </div>
+
+            <div class="layer-error" id="layer-error" role="alert" hidden>
+              <h3 class="layer-error__title">图层暂时读不出来</h3>
+              <p class="layer-error__desc" id="layer-error-msg">请稍后重试。</p>
+              <button class="btn btn--soft" id="layer-error-retry" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-refresh"></use></svg><span>重新读取</span></button>
+            </div>
+
+            <div class="layer-content" id="layer-content" hidden>
+              <section class="layer-summary" aria-label="当前显示统计">
+                <div class="layer-count"><strong id="layer-shown">0</strong><span class="layer-count__total">/ <span id="layer-total">0</span></span><span class="layer-count__unit">处实体</span></div>
+                <p class="layer-types" id="layer-types">—</p>
+                <div class="layer-progress" role="progressbar" aria-label="当前显示实体占比" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="layer-progress"><span class="layer-progress__bar" id="layer-progress-bar"></span></div>
+                <div class="quick-actions" role="group" aria-label="快速筛选">
+                  <button class="quick-btn" id="btn-select-all" type="button" title="显示全部可筛选图层"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg>全部</button>
+                  <button class="quick-btn" id="btn-select-always" type="button" title="只保留固定标记"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"></use></svg>仅常显</button>
+                  <button class="quick-btn" id="btn-select-none" type="button" title="关闭全部可筛选图层">清空</button>
+                </div>
+              </section>
+
+              <section class="always-block" aria-label="常显标记">
+                <div class="section-head"><h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"></use></svg>常显</h3><span class="section-count"><span id="always-count-label">0</span> 项</span></div>
+                <div class="always-chips" id="always-list"></div>
+              </section>
+
+              <section class="groups-block" aria-label="分组图层">
+                <div class="section-head"><h3>分组</h3><span class="section-count" id="groups-count-label">0 组 · 0 项</span></div>
+                <div class="layer-groups" id="layer-groups"></div>
+              </section>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- 空库 / 加载 / 错误通告 -->
+      <div class="state-view" id="state-view" data-kind="loading" hidden>
+        <div class="state-card">
+          <svg class="state-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <circle cx="20" cy="20" r="18.2" fill="none" stroke="currentColor" stroke-width="1" opacity=".22"/>
+            <circle cx="20" cy="20" r="14.6" fill="none" stroke="currentColor" stroke-width=".7" stroke-dasharray="1 3.4" opacity=".5"/>
+            <path d="M20 7.5 23.3 16.7 32.5 20 23.3 23.3 20 32.5 16.7 23.3 7.5 20 16.7 16.7Z" fill="currentColor"/>
+            <circle cx="20" cy="20" r="2.6" fill="var(--paper)"/>
+            <circle cx="20" cy="20" r="1.1" fill="currentColor"/>
+          </svg>
+          <span id="state-stamp" hidden></span>
+          <p class="state-kicker" id="state-kicker" hidden></p>
+          <h2 class="state-title" id="state-title">正在翻阅图志…</h2>
+          <p class="state-desc" id="state-desc"></p>
+          <div class="state-actions" id="state-actions"></div>
+          <p class="state-foot" id="state-foot" hidden></p>
+        </div>
+      </div>
+
+      <!-- 仅为兼容现有脚本保留、不参与视觉的元素 -->
+      <div class="compat" hidden aria-hidden="true">
+        <span id="crumb-kind"></span><span id="crumb-current"></span><span id="hero-kind-en"></span><span id="edition-no"></span><span id="plate-no"></span><span id="plate-label"></span><span id="scale-note"></span>
+      </div>
+    </main>
+
+    <!-- ══ 图幅库（滑出抽屉） ═══════════════════════════════════════════ -->
+  <aside class="drawer" id="library" role="dialog" aria-label="图幅库" aria-hidden="true" inert>
+      <header class="drawer__head">
+        <div>
+          <h2 class="drawer__title">图幅库</h2>
+          <p class="drawer__count" id="library-count">按编修时间 · 由近及远</p>
+        </div>
+        <div class="drawer__tools">
+          <button class="icon-btn" id="refresh-btn" type="button" title="刷新图幅库" aria-label="刷新图幅库"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-refresh"></use></svg></button>
+          <button class="icon-btn" id="library-close" type="button" title="关闭图幅库" aria-label="关闭图幅库"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"></use></svg></button>
+        </div>
+      </header>
+
+      <div class="search" role="search">
+        <svg class="icon search__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"></use></svg>
+        <input class="search__input" id="search-input" type="search" placeholder="搜索图名、房间号或类型" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="搜索图幅" enterkeyhint="search">
+        <button class="search__clear" id="search-clear" type="button" title="清空搜索" aria-label="清空搜索" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"></use></svg></button>
+      </div>
+
+      <div class="type-filter" role="group" aria-label="按世界类型筛选">
+        <button class="type-pill is-active" type="button" data-kind="all" aria-pressed="true">全部<span class="type-pill__count" data-kind-count="all">0</span></button>
+        <button class="type-pill" type="button" data-kind="sandbox" aria-pressed="false"><i class="kind-dot kind-dot--sandbox" aria-hidden="true"></i>沙盒<span class="type-pill__count" data-kind-count="sandbox">0</span></button>
+        <button class="type-pill" type="button" data-kind="home" aria-pressed="false"><i class="kind-dot kind-dot--home" aria-hidden="true"></i>家园<span class="type-pill__count" data-kind-count="home">0</span></button>
+        <button class="type-pill" type="button" data-kind="cave" aria-pressed="false"><i class="kind-dot kind-dot--cave" aria-hidden="true"></i>地底<span class="type-pill__count" data-kind-count="cave">0</span></button>
+      </div>
+
+      <nav class="drawer__list" id="map-list" aria-label="图幅列表"></nav>
+
+      <footer class="drawer__foot">
+        <dl class="lib-stats" aria-label="图档统计">
+          <div><dt>图幅</dt><dd id="stat-maps">—</dd></div>
+          <div><dt>世界</dt><dd id="stat-rooms">—</dd></div>
+          <div><dt>实体</dt><dd id="stat-entities">—</dd></div>
+          <div><dt>BOSS</dt><dd id="stat-bosses">—</dd></div>
+        </dl>
+        <button class="btn-import" id="import-btn" type="button" title="选择世界快照 JSON 导入（也可直接拖入窗口）" aria-label="导入世界快照 JSON">
+          <span class="btn-import__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-upload"></use></svg></span>
+          <span class="btn-import__text">
+            <strong id="import-btn-label">导入快照</strong>
+            <small id="import-btn-sub">选择 JSON 文件</small>
+          </span>
+          <span class="btn-import__arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-arrow-up-right"></use></svg></span>
+        </button>
+        <div class="import-alert" id="import-alert" role="alert" hidden></div>
+      </footer>
+    </aside>
+  <div class="drawer-backdrop" id="library-backdrop" aria-hidden="true" hidden></div>
+
+    <div class="import-alert live-alert" id="live-alert" role="alert" hidden></div>
+  </div>
+
+  <!-- 删除确认 -->
+  <dialog class="modal" id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-desc">
+    <div class="modal__inner">
+      <div class="modal__seal" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-trash"></use></svg></div>
+      <p class="modal__kicker">移除图幅</p>
+      <h2 class="modal__title" id="delete-title">移除这幅地图？</h2>
+      <p class="modal__desc" id="delete-desc">图幅记录与已渲染的图片、图层数据都会删除，且无法恢复。</p>
+      <div class="modal__target">
+        <span class="modal__target-label">待移除</span>
+        <strong class="modal__target-name" id="delete-name">—</strong>
+        <span class="modal__target-meta">房间 <span id="delete-room">—</span></span>
+      </div>
+      <p class="modal__error" id="delete-error" role="alert" hidden></p>
+      <div class="modal__actions">
+        <button class="btn btn--soft" id="delete-cancel" type="button">保留</button>
+        <button class="btn btn--danger" id="delete-confirm" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trash"></use></svg><span id="delete-confirm-label">移除</span></button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 连接设置与体检 -->
+  <dialog class="modal connection-modal" id="connection-dialog" aria-labelledby="connection-title" aria-describedby="connection-desc">
+    <div class="modal__inner">
+      <div class="modal__seal" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-info"></use></svg></div>
+      <p class="modal__kicker">实机采集</p>
+      <h2 class="modal__title" id="connection-title">连接设置与体检</h2>
+      <p class="modal__desc" id="connection-desc">「查询当前地图」只读读取雷电模拟器里的游戏内存。先检查连接；失败时照每一步提示处理，再回到地图查询。</p>
+      <div class="conn-form">
+        <label class="conn-field"><span>ADB 路径（adb.exe）</span><input id="conn-adb" type="text" spellcheck="false" autocomplete="off" placeholder="D:\leidian\LDPlayer14\adb.exe"></label>
+        <label class="conn-field"><span>设备名（adb devices 中的名字）</span><input id="conn-device" type="text" spellcheck="false" autocomplete="off" placeholder="emulator-5554"></label>
+      </div>
+      <div class="conn-toolbar">
+        <button class="btn btn--soft" id="conn-detect" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"></use></svg><span>自动检测</span></button>
+        <button class="btn" id="conn-check" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-refresh"></use></svg><span id="conn-check-label">检测连接</span></button>
+        <span class="conn-hint" id="conn-hint"></span>
+      </div>
+      <div class="conn-summary" id="conn-summary" role="status" hidden></div>
+      <ol class="conn-steps" id="conn-steps"></ol>
+      <div class="modal__actions">
+        <button class="btn btn--soft" id="conn-close" type="button">关闭</button>
+        <button class="btn btn--primary" id="conn-save" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg><span>保存并使用</span></button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 全部生物查询 -->
+  <dialog class="modal creature-modal" id="creature-dialog" aria-labelledby="creature-title">
+    <div class="modal__inner">
+      <button class="icon-btn creature-modal__close" id="creature-close" type="button" title="关闭" aria-label="关闭生物查询"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"></use></svg></button>
+      <p class="modal__kicker">当前地图</p>
+      <h2 class="modal__title" id="creature-title">全部生物查询</h2>
+      <p class="modal__desc" id="creature-summary">—</p>
+      <div class="creature-search">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"></use></svg>
+        <input id="creature-search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索生物名称 / prefab / 说明…" aria-label="搜索生物">
+        <button id="creature-search-clear" type="button" title="清空搜索" aria-label="清空搜索" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"></use></svg></button>
+      </div>
+      <div class="creature-filters" id="creature-filters" role="tablist" aria-label="按类别筛选"></div>
+      <div class="creature-list" id="creature-list" role="list"></div>
+      <div class="creature-empty" id="creature-empty" hidden>没有匹配的生物，换个关键词或筛选试试。</div>
+      <div class="modal__actions creature-actions">
+        <button class="btn btn--soft" id="creature-clear" type="button" hidden>清除地图上的生物标记</button>
+        <button class="btn" id="creature-close-2" type="button">关闭</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
+  <div class="sr-only" id="live-region" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="drop-veil" id="drop-veil" aria-hidden="true">
+    <div class="drop-veil__card">
+      <span class="drop-veil__icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-upload"></use></svg></span>
+      <p class="drop-veil__title">松开以导入世界快照</p>
+      <p class="drop-veil__sub">仅接受 .json · 单个文件 · 最大 32 MB</p>
+    </div>
+  </div>
+
+  <input class="sr-only" id="file-input" type="file" accept=".json,application/json" tabindex="-1" aria-hidden="true">
+
+  <noscript>
+    <div class="noscript">饥困荒野地图查询需要启用 JavaScript 才能展开图幅，请在浏览器设置中允许脚本后重新载入。</div>
+  </noscript>
+
+  <script src="/openseadragon.min.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

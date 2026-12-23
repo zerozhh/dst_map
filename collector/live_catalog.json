@@ -1,0 +1,227 @@
+{
+  "initial_portal": [
+    "初始传送门",
+    "固定标记",
+    "#e8b34d"
+  ],
+  "moonbase": [
+    "月台",
+    "固定标记",
+    "#7ca3c9"
+  ],
+  "pigking": [
+    "猪王",
+    "固定标记",
+    "#c78f99"
+  ],
+  "cave_entrance": [
+    "洞穴入口",
+    "固定标记",
+    "#7d9087"
+  ],
+  "wormhole": [
+    "虫洞",
+    "固定标记",
+    "#a06aa4"
+  ],
+  "resurrectionstone": [
+    "试金石",
+    "固定标记",
+    "#d6955f"
+  ],
+  "moon_altar_rock_idol": [
+    "月之祭坛·石像",
+    "固定标记",
+    "#d6c39c"
+  ],
+  "crabking": [
+    "帝王蟹",
+    "世界 BOSS",
+    "#d4513d"
+  ],
+  "beequeenhive_sandbox": [
+    "蜂后巢穴",
+    "世界 BOSS",
+    "#d4a134"
+  ],
+  "dragonfly_spawner": [
+    "龙蝇刷新点",
+    "世界 BOSS",
+    "#e06b44"
+  ],
+  "walrus_lord": [
+    "霸主达格达",
+    "世界 BOSS",
+    "#a85668"
+  ],
+  "antlion_spawner": [
+    "蚁狮刷新点",
+    "世界 BOSS",
+    "#c6a04c"
+  ],
+  "walrus": [
+    "海象",
+    "生物/怪物",
+    "#7d95b5"
+  ],
+  "pigman": [
+    "猪人",
+    "生物/怪物",
+    "#c98b6b"
+  ],
+  "merm": [
+    "鱼人",
+    "生物/怪物",
+    "#4f9a8d"
+  ],
+  "rabbit": [
+    "兔子",
+    "生物/怪物",
+    "#d5ad86"
+  ],
+  "deer": [
+    "无眼鹿",
+    "生物/怪物",
+    "#a79a88"
+  ],
+  "lightninggoat": [
+    "闪电羊",
+    "生物/怪物",
+    "#dfbf5c"
+  ],
+  "penguin_slave": [
+    "企鸥运冰员",
+    "生物/怪物",
+    "#8eb3bd"
+  ],
+  "penguin_citizen_creature": [
+    "企鸥公民",
+    "生物/怪物",
+    "#6e9cb4"
+  ],
+  "fruitdragon": [
+    "沙拉蝾螈",
+    "生物/怪物",
+    "#d47b52"
+  ],
+  "tentacle_sp_sandbox": [
+    "接地触手",
+    "生物/怪物",
+    "#875e90"
+  ],
+  "livingtree": [
+    "完全正常的树",
+    "生物/怪物",
+    "#6e8a5e"
+  ],
+  "pond": [
+    "池塘",
+    "资源点",
+    "#579bb0"
+  ],
+  "beehive": [
+    "野生蜂巢",
+    "资源点",
+    "#d9aa4b"
+  ],
+  "berrybush2": [
+    "多汁浆果丛",
+    "资源点",
+    "#8f5d9e"
+  ],
+  "blue_mushroom": [
+    "蓝蘑菇",
+    "资源点",
+    "#5d83c2"
+  ],
+  "rock_moon": [
+    "陨石",
+    "资源点",
+    "#b7a58e"
+  ],
+  "moonglass": [
+    "月亮碎片",
+    "资源点",
+    "#8ec7d4"
+  ],
+  "mandrake_planted": [
+    "曼德拉草",
+    "资源点",
+    "#c1a45e"
+  ],
+  "rock_avocado_bush": [
+    "石果灌木丛",
+    "资源点",
+    "#7a9a62"
+  ],
+  "cattail_plant": [
+    "香蒲",
+    "资源点",
+    "#b9a36a"
+  ],
+  "cactus": [
+    "仙人掌",
+    "资源点",
+    "#7c9a63"
+  ],
+  "marbletree": [
+    "大理石树",
+    "大理石线索",
+    "#d2c29e"
+  ],
+  "marble": [
+    "大理石",
+    "大理石线索",
+    "#c9b58b"
+  ],
+  "statue_marble_muse": [
+    "大理石缪斯像",
+    "大理石线索",
+    "#d6c4a0"
+  ],
+  "statue_marble_pawn": [
+    "大理石兵卒像",
+    "大理石线索",
+    "#b8a479"
+  ],
+  "roc_statue_sandbox": [
+    "巨鸟图腾",
+    "大理石线索",
+    "#a99a84"
+  ],
+  "statueharp": [
+    "竖琴雕像",
+    "大理石线索",
+    "#c2b18a"
+  ],
+  "spiderden": [
+    "蜘蛛巢",
+    "其他",
+    "#8d7b9c"
+  ],
+  "mermhouse": [
+    "鱼人屋",
+    "其他",
+    "#4f9a8d"
+  ],
+  "tallbirdnest": [
+    "高脚鸟巢",
+    "其他",
+    "#6e9cb4"
+  ],
+  "catcoonden": [
+    "空心树桩",
+    "其他",
+    "#a3826b"
+  ],
+  "walrus_camp": [
+    "海象营",
+    "其他",
+    "#7d95b5"
+  ],
+  "moon_fissure": [
+    "天体裂隙",
+    "其他",
+    "#8f88d8"
+  ]
+}

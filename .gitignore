@@ -1,0 +1,30 @@
+node_modules/
+.npm-cache/
+.tmp*/
+.tmp-*
+data/*
+!data/.gitkeep
+static/icons/
+static/app.js
+jhcap/
+world_bundle.json
+*.log
+*.tsbuildinfo
+.font-test.png
+.ld-*
+# Real-device captures contain player names/role IDs: keep local, never commit.
+captures/live_*/
+build/live_*.json
+
+# Generated demo fixtures and local capture/build output (npm run generate:fixtures)
+captures/
+build/
+
+# Desktop build outputs / local binaries
+release/
+native/
+*.exe
+
+# OS noise
+.DS_Store
+Thumbs.db
