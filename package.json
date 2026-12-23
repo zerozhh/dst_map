@@ -5,13 +5,13 @@
     "description": "饥困荒野世界地图采集端与可缩放地图网站（TypeScript 全栈）",
     "license": "MIT",
     "author": "BaoZe",
-    "homepage": "https://github.com/BaoZe/dst_map#readme",
+    "homepage": "https://github.com/zerozhh/dst_map#readme",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/BaoZe/dst_map.git"
+        "url": "git+https://github.com/zerozhh/dst_map.git"
     },
     "bugs": {
-        "url": "https://github.com/BaoZe/dst_map/issues"
+        "url": "https://github.com/zerozhh/dst_map/issues"
     },
     "keywords": [
         "jikun",

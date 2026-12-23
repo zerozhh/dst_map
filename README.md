@@ -9,7 +9,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Node.js](https://img.shields.io/badge/Node.js-22.18%2B%20%2F%2024%20LTS-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![OpenSeadragon](https://img.shields.io/badge/OpenSeadragon-5.0.1-2f8f7a)](https://openseadragon.github.io/)
-[![CI](https://github.com/BaoZe/dst_map/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/BaoZe/dst_map/actions/workflows/ci.yml)
+[![CI](https://github.com/zerozhh/dst_map/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zerozhh/dst_map/actions/workflows/ci.yml)
 [![Tests](https://img.shields.io/badge/tests-42%20passed-brightgreen)](#-开发与测试)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Web%20%7C%20WebView2-555555)](#-快速开始)
 [![License](https://img.shields.io/badge/license-MIT-2f8f7a)](LICENSE)
